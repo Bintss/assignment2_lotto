@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>로또 구매</h1>
+
+    {% if messages %}
+        <ul style="color: red;">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if current_round %}
+        <h3>{{ current_round.round_number }}회차 로또</h3>
+        
+        <hr>
+        
+        <h4>수동 구매</h4>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="manual_buy">
+            <input type="number" name="num1" min="1" max="45" required>
+            <input type="number" name="num2" min="1" max="45" required>
+            <input type="number" name="num3" min="1" max="45" required>
+            <input type="number" name="num4" min="1" max="45" required>
+            <input type="number" name="num5" min="1" max="45" required>
+            <input type="number" name="num6" min="1" max="45" required>
+            <button type="submit">수동 구매하기</button>
+        </form>
+
+        <hr>
+
+        <h4>자동 구매</h4>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="auto_buy">
+            <button type="submit">자동 구매하기</button>
+        </form>
+
+    {% else %}
+        <p>현재 구매 가능한 로또 회차가 없습니다. 관리자에게 문의하세요.</p>
+        <p>(관리자 페이지에서 "추첨 완료(Is drawn)"가 체크되지 않은 새 회차를 등록해야 합니다.)</p>
+    {% endif %}
+{% endblock %}

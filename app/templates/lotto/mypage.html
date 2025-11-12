@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>마이 페이지 (구매 내역)</h1>
+
+    {% if not tickets %}
+        <p>구매한 로또 내역이 없습니다.</p>
+    {% else %}
+        <table border="1" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #f0f0f0;">
+                    <th>구매일</th>
+                    <th>회차</th>
+                    <th>구매 번호</th>
+                    <th>자동/수동</th>
+                    <th>당첨 등수</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                    <tr>
+                        <td>{{ ticket.purchase_date|date:"Y-m-d H:i" }}</td>
+                        <td>{{ ticket.round.round_number }}회차</td>
+                        <td>{{ ticket.numbers }}</td>
+                        <td>{% if ticket.is_auto %}자동{% else %}수동{% endif %}</td>
+                        <td>
+                            {% if ticket.rank == 0 %}
+                                낙첨
+                            {% elif ticket.rank == 1 %}
+                                <strong>1등</strong>
+                            {% elif ticket.rank == 2 %}
+                                <strong>2등</strong>
+                            {% elif ticket.rank == 3 %}
+                                <strong>3등</strong>
+                            {% elif ticket.rank == 4 %}
+                                <strong>4등</strong>
+                            {% elif ticket.rank == 5 %}
+                                <strong>5등</strong>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
